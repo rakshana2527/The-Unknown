@@ -30,7 +30,7 @@
   </section>
   <div class="dark" aria-hidden="true"></div>
   <footer>
-    <p id="story" aria-live="polite">You wake on a cold floor. You don’t remember getting here.</p>
+    <p id="story" aria-live="polite">Meera was murdered in this house last night. You wake on her floor, remembering nothing.</p>
     <button id="start">Open your eyes</button>
     <div id="bag"></div>
     <button id="hint" hidden>Hint</button>
@@ -40,21 +40,21 @@
     </div>
   </footer>
   <section id="level" hidden>
-    <h2 id="title"></h2>
-    <p id="msg" aria-live="polite"></p>
-    <div id="radio" hidden>
-      <output id="freq">88.0</output>
-      <input id="dial" type="range" min="880" max="1080" value="880" aria-label="Radio dial">
-      <input id="code2" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="Radio door code">
-      <button id="try2">Unlock</button>
+    <div class="card">
+      <small id="step"></small>
+      <h2 id="title"></h2>
+      <p id="msg" aria-live="polite"></p>
+      <div id="radio" hidden>
+        <output id="freq">88.0</output>
+        <input id="dial" type="range" min="880" max="1080" value="880" aria-label="Radio dial">
+        <input id="code2" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="Door code">
+        <button id="try2">Unlock</button>
+      </div>
+      <div id="cellar" hidden><div id="pipes"></div><button id="listen">Listen</button></div>
+      <div id="suspects" hidden></div>
+      <button id="next" hidden></button>
+      <div><button id="help">Hint</button> <button id="restart">Start over</button></div>
     </div>
-    <div id="cellar" hidden>
-      <button id="crank" aria-label="Generator crank">⟳</button>
-      <meter id="power" min="0" max="100" value="0"></meter>
-      <div id="fuses"></div>
-    </div>
-    <button id="help">Hint</button>
-    <button id="restart">Start over</button>
   </section>
   <script src="script.js"></script>
   <script src="rooms.js"></script>

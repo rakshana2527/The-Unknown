@@ -132,6 +132,7 @@ function draggable(el, move) {
 function peek(x) {
   x = Math.max(0, Math.min(130, x));
   $('clock').style.translate = x + 'px 0';
+  $('secret').style.opacity = x > 20 ? 1 : 0;
   if (x > 80 && !has.peek) { has.peek = true; save(); beep(300, .3); say('Scratched behind the clock: “I run one hour AHEAD.”'); refresh(); }
 }
 draggable($('clock'), (dx) => peek(dx));
@@ -172,5 +173,5 @@ $('try').onclick = () => {
     return;
   }
   has.room = 2; save(); beep(520, 1);
-  enterRoom(2);
+  interlude(2);
 };

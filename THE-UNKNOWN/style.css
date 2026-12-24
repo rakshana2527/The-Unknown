@@ -79,3 +79,23 @@ footer button, footer input { pointer-events: auto; }
 #fuses button { width: 40px; height: 70px; padding: 0; }
 #fuses button.on { background: #ffb45a; box-shadow: 0 0 20px #ffb45a; }
 #fuses button:disabled { opacity: .3; }
+
+/* clue stays hidden until the clock moves; no spoon-fed goals */
+#secret { opacity: 0; }
+#goal { display: none; }
+#signal { width: min(80vw, 320px); height: 18px; }
+#log { list-style: none; padding: 0; color: #ffdcae; line-height: 1.7; }
+
+/* ---------- rooms 2 and 3 ---------- */
+#level { display: grid; place-items: center; }
+.card { width: min(94vw, 600px); padding: 24px 18px; border: 6px double #8a6a42; border-radius: 160px 160px 8px 8px; background: #0b0d16ee; box-shadow: 0 30px 80px #000, inset 0 0 60px #ffb45a22; }
+.card small { color: #ffb45a; font-size: 1rem; }
+.card h2 { font: 400 2.4rem 'IM Fell English SC', serif; margin: 8px 0; }
+#next { display: block; margin: 0 auto 18px; }
+.card #help, #restart { font-size: .95rem; padding: 6px 16px; margin-top: 16px; }
+#pipes { display: flex; justify-content: center; gap: 14px; margin-bottom: 18px; }
+#pipes button { width: 56px; height: 180px; padding: 0; border-radius: 28px; border-color: #777; background: linear-gradient(90deg, #222, #888 45%, #222); }
+#pipes button.lit { background: #ffb45a; box-shadow: 0 0 40px #ffb45a; }
+#level.found { background: radial-gradient(circle at 50% 50%, #3a1418, #030203 70%); }
+
+#suspects button { display: block; width: 100%; margin: 10px 0; font-size: 1.05rem; }
