@@ -61,3 +61,21 @@ footer button, footer input { pointer-events: auto; }
 .obj:hover::before, .obj:focus-visible::before { opacity: 1; }
 #painting { touch-action: none; cursor: grab; }
 #desk.open::after { content: ""; position: absolute; left: -6%; right: -6%; top: 48%; height: 34%; background: #6b5236; border-top: 14px solid #e8dfc8; }
+
+#secret { position: absolute; left: 8%; top: 26%; width: min(20vw, 110px); margin: 0; font-style: italic; color: #ff9a76; }
+#clock { cursor: grab; }
+#desk.obj { background: #000; cursor: grab; }
+#drawer { position: absolute; inset: 30% 6% 30%; background: #6b5236; border: 2px solid #9a7a52; }
+#drawer::after { content: ""; position: absolute; left: 35%; right: 35%; top: 45%; height: 8px; background: #ffb45a; }
+
+#level { position: fixed; inset: 0; z-index: 5; overflow: auto; padding: 24px 16px; background: radial-gradient(circle at 50% 30%, #2b2f45, #05060c); }
+#level p { max-width: 36ch; margin: 16px auto; min-height: 4.5em; font-size: 1.25rem; }
+#freq { display: block; font-size: 4rem; color: #ffb45a; }
+#dial { width: min(90vw, 560px); display: block; margin: 16px auto; accent-color: #ffb45a; }
+#code2 { font: 1.4rem serif; width: 6ch; text-align: center; }
+#crank { width: 150px; height: 150px; border-radius: 50%; font-size: 5rem; padding: 0; touch-action: none; display: block; margin: 0 auto 12px; }
+#power { width: min(80vw, 320px); height: 20px; }
+#fuses { display: flex; justify-content: center; gap: 6px; margin: 16px 0; }
+#fuses button { width: 40px; height: 70px; padding: 0; }
+#fuses button.on { background: #ffb45a; box-shadow: 0 0 20px #ffb45a; }
+#fuses button:disabled { opacity: .3; }

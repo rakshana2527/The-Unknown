@@ -21,10 +21,11 @@
   </main>
   <p id="goal" hidden></p>
   <section id="room" hidden>
+    <p id="secret">I run one hour AHEAD</p>
     <button class="obj" id="clock" aria-label="Clock"><i></i><i></i></button>
     <button class="obj" id="painting" aria-label="Crooked painting"></button>
     <button class="obj" id="door" aria-label="Door"></button>
-    <button class="obj" id="desk" aria-label="Locked drawer"></button>
+    <button class="obj" id="desk" aria-label="Locked drawer"><span id="drawer"></span></button>
     <button class="obj" id="note" aria-label="Paper on the floor"></button>
   </section>
   <div class="dark" aria-hidden="true"></div>
@@ -38,6 +39,24 @@
       <button id="try">Turn the lock</button>
     </div>
   </footer>
+  <section id="level" hidden>
+    <h2 id="title"></h2>
+    <p id="msg" aria-live="polite"></p>
+    <div id="radio" hidden>
+      <output id="freq">88.0</output>
+      <input id="dial" type="range" min="880" max="1080" value="880" aria-label="Radio dial">
+      <input id="code2" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="Radio door code">
+      <button id="try2">Unlock</button>
+    </div>
+    <div id="cellar" hidden>
+      <button id="crank" aria-label="Generator crank">⟳</button>
+      <meter id="power" min="0" max="100" value="0"></meter>
+      <div id="fuses"></div>
+    </div>
+    <button id="help">Hint</button>
+    <button id="restart">Start over</button>
+  </section>
   <script src="script.js"></script>
+  <script src="rooms.js"></script>
 </body>
 </html>

@@ -66,11 +66,11 @@ function say(text) { $('pad').hidden = true; type(text); }
 let tilt = has.key ? 0 : 25;
 function refresh() {
   $('painting').style.rotate = tilt + 'deg';
-  $('desk').classList.toggle('open', has.page);
+  $('drawer').style.translate = has.page ? '0 34px' : '0 0';
   $('desk').setAttribute('aria-label', has.page ? 'Open drawer' : 'Locked drawer');
   $('goal').textContent = !has.key ? 'Goal: something here is not straight. Fix it.'
     : !has.page ? 'Goal: use the key on the locked drawer.'
-    : 'Goal: find the TRUE time and enter it on the door.';
+    : !has.peek ? 'Goal: what is the clock hiding?' : 'Goal: enter the TRUE time on the door.';
   showBag();
 }
 
@@ -80,6 +80,7 @@ $('start').onclick = () => {
   document.body.classList.add('playing');
   $('room').hidden = $('goal').hidden = $('hint').hidden = false;
   $('start').hidden = true;
+  if (has.room > 1) return enterRoom(has.room);
   refresh();
   say('A locked door. Touch things to look at them.');
 };
@@ -118,39 +119,58 @@ painting.onkeydown = (e) => {
   if (e.key === 'ArrowRight') turn(5);
 };
 
+// Drag things: move() gets how far the pointer has travelled
+function draggable(el, move) {
+  let start = null;
+  el.style.touchAction = 'none';
+  el.onpointerdown = (e) => { el.setPointerCapture(e.pointerId); start = { x: e.clientX, y: e.clientY }; };
+  el.onpointermove = (e) => { if (start) move(e.clientX - start.x, e.clientY - start.y); };
+  el.onpointerup = el.onpointercancel = () => { start = null; };
+}
+
+// Slide the clock aside to see behind it
+function peek(x) {
+  x = Math.max(0, Math.min(130, x));
+  $('clock').style.translate = x + 'px 0';
+  if (x > 80 && !has.peek) { has.peek = true; save(); beep(300, .3); say('Scratched behind the clock: “I run one hour AHEAD.”'); refresh(); }
+}
+draggable($('clock'), (dx) => peek(dx));
+
+// Pull the drawer out
+function pull(y) {
+  if (!has.key || has.page) return;
+  y = Math.max(0, Math.min(34, y));
+  $('drawer').style.translate = '0 ' + y + 'px';
+  if (y === 34) { has.page = true; save(); beep(150, .3); say('Inside, a diary page: “The door wants the TRUE time, as four digits. It reads time BACKWARDS.”'); refresh(); }
+}
+draggable($('desk'), (dx, dy) => pull(dy));
+
 const actions = {
-  note: () => say('“The clock lies. I pushed it one hour AHEAD so I would notice.” It is your handwriting.'),
-  clock: () => say('The hands show 3:17.'),
+  note: () => say('“Time lies. Look behind it.” It is your handwriting.'),
+  clock: (e) => { if (e.detail === 0) peek(130); say(has.peek ? '3:17. But you know better now.' : '3:17. It sits loose on its nail. Try sliding it.'); },
   painting: () => say(has.key ? 'A portrait with no face. It hangs straight now.' : 'It hangs crooked. Hold and drag it around until it is level.'),
-  desk: () => {
+  desk: (e) => {
     if (!has.key) return say('Locked. There is a tiny keyhole. You need a key.');
-    has.page = true;
-    say('The drawer slides open. A diary page: “The door wants the TRUE time, as four digits.”');
+    if (e.detail === 0) pull(34);
+    say(has.page ? 'The diary page: “The door wants the TRUE time, as four digits. It reads time BACKWARDS.”' : 'The key turns. Now pull the drawer down.');
   },
   door: () => { say('Enter four digits.'); $('pad').hidden = false; }
 };
 for (const id in actions) {
-  $(id).onclick = () => { beep(220); actions[id](); save(); refresh(); };
+  $(id).onclick = (e) => { beep(220); actions[id](e); save(); refresh(); };
 }
 
 $('hint').onclick = () => say(!has.key ? 'Hold the painting and drag in a circle.'
-  : !has.page ? 'Click the drawer at the bottom right.'
-  : 'The clock shows 3:17 but runs one hour ahead. Write the real time with a leading zero.');
+  : !has.page ? 'Hold the drawer and drag downwards.'
+  : !has.peek ? 'Drag the clock to the right.'
+  : 'True time is one hour earlier. Four digits, then reverse them.');
 
 $('try').onclick = () => {
-  if ($('code').value !== '0217') {
+  if ($('code').value !== '7120') {
     beep(90, .4);
-    type('The lock doesn’t move. Think about what the clock is hiding.');
+    type('The lock doesn’t move. Read the diary again.');
     return;
   }
-  beep(520, 1);
-  document.body.classList.add('free');
-  $('pad').hidden = $('goal').hidden = $('hint').hidden = true;
-  $('bag').textContent = '';
-  $('start').textContent = 'Play again';
-  $('start').hidden = false;
-  $('start').onclick = () => location.reload();
-  has = { key: false, page: false };
-  save();
-  type('The door opens onto the same room. On the wall, one new tally mark. It is in your handwriting. THE END?');
+  has.room = 2; save(); beep(520, 1);
+  enterRoom(2);
 };
