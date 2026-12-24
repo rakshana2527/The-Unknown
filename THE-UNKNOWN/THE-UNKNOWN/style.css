@@ -1,0 +1,54 @@
+:root { --x: 50vw; --y: 38vh; --r: 230px; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; height: 100dvh; overflow: hidden; color: #e8dfc8;
+  font-family: 'IM Fell English', Georgia, serif; text-align: center;
+  background: repeating-linear-gradient(90deg, #171c2b 0 88px, #0f1320 88px 92px);
+}
+canvas, .wall, .dark { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+main { position: fixed; inset: 0 0 26vh; display: grid; place-content: center; justify-items: center; }
+h1 {
+  font: 400 clamp(3rem, 12vw, 9rem)/1 'IM Fell English SC', Georgia, serif;
+  margin: 16px; text-shadow: 0 6px 0 #000, 0 0 40px #ffb45a66;
+}
+.keyhole { width: 54px; height: 54px; border-radius: 50%; background: #ffb45a; box-shadow: 0 0 60px 14px #ffb45a88; position: relative; }
+.keyhole::after { content: ""; position: absolute; top: 40px; left: 9px; border: 18px solid transparent; border-top: 0; border-bottom: 52px solid #ffb45a; }
+.wall span { position: absolute; font-style: italic; font-size: clamp(1rem, 2.5vw, 1.8rem); color: #d8745a; }
+/* everything outside the torch is almost black */
+.dark {
+  background: radial-gradient(circle at var(--x) var(--y), #ffb45a22 0, #0000 calc(var(--r) * .4), #02030af5 var(--r));
+  animation: flicker 4s infinite;
+}
+footer { position: fixed; bottom: 0; width: 100%; padding: 0 20px calc(5vh + env(safe-area-inset-bottom)); }
+#story { font-size: 1.25rem; min-height: 3.2em; max-width: 34ch; margin: 0 auto 16px; }
+button {
+  font: 1.3rem 'IM Fell English SC', serif; padding: 14px 38px; cursor: pointer;
+  color: #ffb45a; background: #02030a; border: 3px double #ffb45a;
+}
+button:hover, button:focus-visible { background: #ffb45a; color: #02030a; box-shadow: 0 0 34px #ffb45a99; }
+body.awake { --r: 75vmax; }
+body.awake .dark { transition: background 1s; }
+@keyframes flicker { 0%, 91%, 95%, 100% { opacity: 1; } 93% { opacity: .9; } }
+@media (prefers-reduced-motion: reduce) { .dark { animation: none; } }
+
+/* ---------- the room ---------- */
+[hidden] { display: none !important; }
+#room { position: fixed; inset: 0 0 28vh; }
+body.playing { --r: clamp(240px, 45vmax, 650px); }
+body.playing main { display: none; }
+.obj { position: absolute; padding: 0; border: 3px solid #6b5236; background: #2b1f17; box-shadow: 0 10px 24px #000; }
+.obj:hover, .obj:focus-visible { background-color: #4a3524; color: inherit; border-color: #ffb45a; }
+#door { left: 50%; bottom: 0; translate: -50%; width: min(26vw, 190px); height: 66%; border-radius: 90px 90px 0 0; }
+#door::after { content: ""; position: absolute; right: 14%; top: 55%; width: 14px; height: 14px; border-radius: 50%; background: #ffb45a; }
+#clock { left: 8%; top: 26%; width: min(20vw, 110px); aspect-ratio: 1; border-radius: 50%; background: #d8cfb8; }
+#clock:hover { background: #fff3d6; }
+#clock i { position: absolute; left: 48%; bottom: 50%; width: 4%; height: 32%; background: #111; transform-origin: bottom; rotate: 99deg; }
+#clock i + i { height: 42%; rotate: 102deg; }
+#painting { right: 7%; top: 18%; width: min(24vw, 140px); height: 24%; rotate: 8deg; background: radial-gradient(circle at 50% 38%, #9a8a70 0 16%, #0000 17%), radial-gradient(ellipse at 50% 100%, #9a8a70 0 38%, #1c2230 39%); border-width: 8px; }
+#desk { right: 3%; bottom: 0; width: min(30vw, 220px); height: 24%; background: linear-gradient(#0000 45%, #6b5236 46% 50%, #0000 51%) #2b1f17; }
+#note { left: 14%; bottom: 3%; width: 54px; height: 66px; rotate: -18deg; background: #e8dfc8; }
+#bag { min-height: 1.5em; margin-bottom: 8px; color: #ffb45a; }
+#code { font: 1.6rem 'IM Fell English SC', serif; width: 6ch; padding: 8px; text-align: center; background: #000; color: #e8dfc8; border: 1px solid #ffb45a; }
+body.free { --r: 160vmax; background: #e8dfc8; }
+body.free #room, body.free .wall, body.free .dark, body.free canvas { display: none; }
+body.free footer { color: #171c2b; bottom: 30vh; }
